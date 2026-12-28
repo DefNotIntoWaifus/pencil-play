@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Pencil play</title
+  ><link rel="icon" href="data:," />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #191919;
+      color: #eee;
+      font: 15px system-ui;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      align-items: center;
+    }
+    button {
+      font: inherit;
+      color: #eee;
+      background: #333;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #444;
+    }
+    button.on {
+      background: #2a7de1;
+    }
+    button:focus-visible {
+      outline: 2px solid #fff;
+    }
+    .gap {
+      flex: 1;
+    }
+    #note {
+      color: #aaa;
+    }
+    button.live {
+      background: #c0392b;
+    }
+    #stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+    }
+    canvas {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      object-fit: contain;
+    }
+    aside {
+      width: 290px;
+      overflow: auto;
+      padding: 4px 14px 14px;
+    }
+    aside div {
+      padding: 7px 0;
+      border-bottom: 1px solid #333;
+    }
+    aside b {
+      display: block;
+    }
+    aside span {
+      color: #aaa;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 700px) {
+      #stage {
+        flex-direction: column;
+      }
+      aside {
+        width: auto;
+        max-height: 40%;
+      }
+    }
+  </style>
+  <nav>
+    <button data-mode="signs">Signs</button><button data-mode="draw">Draw</button
+    ><button data-mode="objects">Objects</button><button data-mode="body">Body</button
+    ><button data-mode="face">Face</button><button data-mode="game">Game</button> <span class="gap"></span
+    ><output id="note"></output><button id="undo">Undo</button><button id="clear">Clear</button
+    ><button id="hat">New hat</button><button id="paper">Paper</button><button id="save">Save picture</button
+    ><button id="record">Record video</button><button id="help">What can I do?</button>
+  </nav>
+  <div id="stage">
+    <canvas></canvas>
+    <aside hidden></aside>
+  </div>
+  <script type="module" src="main.js"></script>
+</html>

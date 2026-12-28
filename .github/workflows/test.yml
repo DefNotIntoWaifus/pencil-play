@@ -1,0 +1,28 @@
+# Installs and runs Pencil play from zero on each system, with a made-up video instead of a camera.
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+        python: ["3.10", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgles2 libegl1 libgl1
+      - run: python start.py --install-only
+      - if: runner.os == 'Windows'
+        run: .venv\Scripts\python -m unittest -v
+      - if: runner.os != 'Windows'
+        run: .venv/bin/python -m unittest -v
+      - run: node --test
+        working-directory: play
